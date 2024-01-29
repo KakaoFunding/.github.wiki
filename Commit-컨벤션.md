@@ -20,7 +20,10 @@
 
 ```
 이 부분은 확인 후 삭제할 예정입니다.
-🚨 `chore` 삭제: 현재 따르는 커밋 컨벤션이 Angular 것과 비슷한데, Angular9에서 chore가 build, ci, perf로 쪼개짐. 참고로 기존 chore는 빌드 파일이나 패키지 매니저 설정 등의 경우에 사용하였음.
+
+🚨 `chore` 삭제: 현재 따르는 커밋 컨벤션이 Angular 것과 비슷한데, Angular9에서 chore가 build, ci, perf로 쪼개짐.
+참고로 기존 chore는 빌드 파일이나 패키지 매니저 설정 등의 경우에 사용하였음.
+
 🚨 `css` 삭제: UI 변경 사항이 있어 CSS만 변경된 경우, 결국 리팩터링이므로 `refactor`와 겹침.
 ```
 
