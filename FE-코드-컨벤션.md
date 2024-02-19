@@ -1,4 +1,4 @@
-## JS 및 React 코드 컨벤션
+## 👩‍💻JS 및 React 코드 컨벤션
 
 코드 컨벤션은 [Airbnb Javascript Style Guide](https://github.com/airbnb/javascript)를 기본으로 하되 아래 규칙들을 우선적으로 적용한다.
 
@@ -160,6 +160,91 @@
 
 ---
 
-## CSS 코드 컨벤션
+## ✨CSS 컨벤션
 
-...
+- `id`, `class` 이름은 케밥 케이스로 작성한다.
+
+  ```scss
+  // bad
+  .modalButton {}
+  .modal_button {}
+
+  // good
+  .modal-button {}
+  ```
+
+- 스타일이 하나만 있어도 개행으로 작성한다.
+
+  ```scss
+  // bad
+  #modal-container { color: #ebe7ef; }
+
+  // good
+  #modal-container {
+    color: #ebe7ef;
+  }
+  ```
+
+- 태그 선택자 사용을 지양하고, `id`, `class` 선택자를 사용한다.
+
+  ```scss
+  // bad
+  h1 {
+    color: #ebe7ef;
+  }
+
+  // good
+  .modal-title {
+    color: #ebe7ef;
+  }
+  ```
+
+- `id` 선택자는 아래 나열된 태그에만 사용한다. 꼭 필요한 경우 유동적으로 사용한다.
+  - `header`
+  - `nav`
+  - `section`
+  - `article`
+  - `footer`
+  - `div`
+
+- `id` 이름은 `{feature}-container` 형식으로 작성한다.
+
+  ```scss
+  // good
+  #modal-container {}
+  #navbar-container {}
+  ```
+
+- `class` 이름은 `{feature}-{role}`로 작성한다.
+  ```scss
+  // good
+  .modal-button {}
+  .modal-title {}
+  ```
+
+- 선택자 중첩은 최대 3개로 제한한다.
+
+- 가능한 축약표현을 사용한다.
+
+  ```scss
+  // bad
+  .modal-button {
+    padding-left: 10px;
+    padding-right: 20px;
+  }
+
+  // good
+  .modal-button {
+    padding: 0 10px 20px;
+  }
+  ```
+
+- 조건부 스타일링 시, `clsx` 라이브러리를 이용한다.
+
+  ```jsx
+  <div className={clsx(styles.title, styles.margin, styles.color)}>
+  <div className={clsx(styles.bold, {
+    [styles.red]: Boolean(red),
+    [styles.blue]: !Boolean(red)
+  })}>
+  ```
