@@ -15,6 +15,7 @@
 | `refactor`| 코드 리팩터링                                   |
 | `remove`  | 파일 삭제                                       |
 | `rename`  | 파일명/디렉토리명 수정 또는 파일/디렉토리 이동    |
+| `story`   | FE storybook 관련 story 추가/변경               |
 | `style`   | 코드 스타일 변경 (ex. 세미콜론 추가, 공백 추가 등)|
 | `test`    | 테스트 코드 추가/수정/삭제                       |
 
