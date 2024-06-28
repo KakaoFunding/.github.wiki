@@ -779,3 +779,48 @@ public class BookmarkDto {
     }
 }
 ```
+
+## 패키지 구조
+---
+도메인형 패키지 구조를 사용합니다.
+```
+common
+⎿ config
+⎿ exception
+⎿ dto
+⎿ domain
+⎿ util
+⎿ filter
+product
+⎿ controller
+⎿ service
+⎿ repository
+⎿ dto
+    ⎿ inquiry
+        ⎿ dto
+	⎿ request
+	⎿ response
+    ⎿ detail
+	⎿ dto
+	⎿ request
+	⎿ response
+member
+⎿ controller
+⎿ service
+⎿ repository
+⎿ dto
+    ⎿ login
+	⎿ dto
+	⎿ request
+	⎿ response
+    ⎿ reissue
+	⎿ dto
+	⎿ request
+	⎿ response
+    
+cart
+⎿ controller
+⎿ service
+⎿ repository
+⎿ dto
+```
