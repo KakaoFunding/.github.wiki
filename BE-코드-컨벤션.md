@@ -750,14 +750,14 @@ public class BookmarkDto {
     private String trainerId;
     private Long id;
 
-		public static BookmarkDto from(final Bookmark bookmark) {
-				return new BookmartDto(
-							bookmark.getId(),
-							bookMark.getTrainer().getUserProfile().getName(),
-							bookMark.getTrainer().getId(),
-							bookMark.getUserProfile().getName()
-				);
-		}
+    public static BookmarkDto from(final Bookmark bookmark) {
+	return new BookmartDto(
+	    bookmark.getId(),
+	    bookMark.getTrainer().getUserProfile().getName(),
+	    bookMark.getTrainer().getId(),
+	    bookMark.getUserProfile().getName()
+	);
+    }
 }
 ```
 
