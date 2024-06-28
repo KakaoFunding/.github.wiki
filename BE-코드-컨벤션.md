@@ -491,3 +491,195 @@ public enum ReservationStatus {
    ...
 }
 ```
+
+## 선언
+---
+클래스, 필드, 메소드, 변수값, import 문 등의 소스 구성요소를 선언할 때 고려해야 할 규칙입니다.
+
+### static import에만 와일드 카드 허용 (avoid-start-import)
+
+클래스를 import 할 때는 반드시 와일드카드(*) 없이 모든 클래스명을 다 써야 합니다.
+
+```java
+// Bad
+import java.util.*;
+
+// Good
+import java.util.ArrayList;
+import java.util.List;
+```
+
+- Intellij의 환경 설정에서 와일드카드를 사용할 최소 import 개수 제한을 아주 큰 값으로 설정하면 자동으로 와일드카드가 사용되는 것을 방지할 수 있습니다.
+
+static import에서는 와일드카드(*)를 사용해도 됩니다.
+
+```java
+import static java.lang.Math.*;
+```
+
+### **제한자 선언 순서(modifier order)**
+
+클래스, 메소드, 인스턴스 변수의 제한자는 Java Lauguage Specification에서 명시한 아래의 순서를 준수합니다.
+
+```java
+public protected private abstract static final transient volatile synchronized native strictfp
+```
+
+### **배열에서 대괄호는 타입 뒤에 선언(array square after type)**
+
+배열 선언 뒤에 오는 대괄호(`[]`)는 타입의 바로 뒤에 붙입니다. 대괄호를 변수명 바로 뒤에 붙이는 C언어 스타일을 사용하지 않습니다.
+
+```java
+String[] names; // (o)
+String names[]; // (x)
+```
+
+### **long 타입 값의 마지막에는 ‘L’ 붙이기(long-value suffix)**
+
+`long` 또는 `Long` 타입 값에는 마지막에 대문자 ‘L’을 붙입니다. 소문자 대신 대문자를 사용하는 이유는 ‘l’은 숫자 ‘1’과 유사하기 때문에 헷갈릴 우려가 있기 때문입니다.
+
+```java
+long base = 12345L; // (o)
+long base = 12345;  // (x)
+```
+
+## 들여쓰기
+
+---
+
+### 최대 tab depth의 제한
+
+tab의 최대 depth는 3으로 제한합니다. 이를 초과할 시 메소드를 분리하도록 합니다. 그 이상으로 개선되기 힘들다고 판단되는 경우, 팀원들과 코드 리뷰를 통해 개선합니다.
+
+```java
+void func() {
+    // tab1
+	  if (...) {
+		    // tab2
+        queue.stream()
+								// tab3
+                .filter(e -> {
+                    if (...) {
+	                       // tab4
+                    }
+                })
+					...
+				}
+			...
+		}
+	...
+}
+```
+
+## 중괄호(Braces)
+
+---
+
+중괄호는 클래스, 메소드, 제어문의 블록을 구분합니다.
+
+### K&R 스타일로 중괄호 선언(braces-knr-style)
+
+클래스 선언, 메소드 선언, 조건/반복문 등의 코드 블록을 감싸는 중괄호에 적용되는 규칙입니다. 중괄호 선언은 K&R 스타일(Kernighan and Ritchie style)을 준수합니다.
+
+- 줄의 마지막에는 시작 중괄호 (`{`)를 쓰고 열고 새줄을 삽입한다.
+- 블록을 마친 후에는 새줄 삽입 후 중괄호를 닫는다.
+
+```java
+public class PaymentController {
+
+   public String createPayment(String paymentId) {
+
+      if (paymentId == null) {
+          return null;
+      }
+
+      for (char c : paymentId.toCharArray()) {
+          ...
+      }
+
+      return "payment.html";
+   } 
+} 
+```
+
+### else, catch, finally, while은 닫는 중괄호와 같은 줄에 선언 (sub-flow-after-brace)
+
+- 여기서 `while` 은 `do-while` 문에서의 `while`을 의미합니다.
+
+```java
+// Good
+if (line.startWith(WARNING_PREFIX)) {
+    return LogPattern.WARN;
+} else if (line.startWith(DANGER_PREFIX)) {
+    return LogPattern.NORMAL;
+} else {
+    return LogPattern.NORMAL;
+}
+
+try {
+    writeLog();
+} catch (IOException ioe) {
+    reportFailure(ioe);
+} finally {
+    writeFooter();
+}
+
+do {
+    write(line);
+    line = readLine();
+} while (line != null);
+
+// Bad
+if (line.startWith(WARNING_PREFIX)) {
+    return LogPattern.WARN;
+}
+else if (line.startWith(DANGER_PREFIX)) {
+    return LogPattern.DANGER;
+}
+else {
+    return LogPattern.NORMAL;
+}
+
+try {
+    writeLog();
+}
+catch (IOException ioe) {
+    reportFailure(ioe);
+}
+finally {
+    writeFooter();
+}
+
+do {
+    write(line);
+    line = readLine();
+}
+while (line != null);
+```
+
+### 빈 블록에 새줄 없이 중괄호 닫기 허용(permit consise empty block)
+
+내용이 없는 블록을 선언할 때는 같은 줄에서 중괄호를 닫는 것을 허용합니다.
+
+```java
+public void close() {}
+```
+
+### 조건/반복문에 중괄호 필수 사용
+
+조건/반복문의 실행문이 한 줄로 끝나도 중괄호를 사용합니다. 이 문서에 언급된 중괄호에 대한 규칙을 반드시 고려합니다.
+```java
+// Good
+if (paymentId == null) {
+    return false;
+}
+
+for (int i = 0; i < intArray.length; i++) {
+    System.out.println(intArray[i]);
+}
+
+// Bad
+if (paymentId == null) return false;
+for (int i = 0; i < intArray.length; i++)
+    System.out.println(intArray[i])
+```
