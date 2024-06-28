@@ -683,3 +683,99 @@ if (paymentId == null) return false;
 for (int i = 0; i < intArray.length; i++)
     System.out.println(intArray[i])
 ```
+
+## 메서드 사용
+---
+### **else if의 사용**
+
+불가피한 경우를 제외하고 else if 의 사용을 최소화합니다. ex) 조건을 만족하면 탈출하는 if문으로 대체
+
+```java
+if (a > b) {
+    ...
+} else if (b > a) { // (x)
+    ...
+}
+
+if (a > b) {
+    ...
+} else {  // (o)
+    ...
+}
+```
+
+### **메소드 파라미터 개수 제한**
+
+메소드 파라미터의 개수는 최대 3개까지 사용하는 것을 지향합니다. 부득이하게 4개 이상을 사용해야 하는 경우 반드시 충분한 설명력을 갖는 파라미터명을 사용해야 합니다. 
+
+```java
+void func(int a, int b, int c, int b) { // (x)
+   ...
+}
+
+void func(int a, int b, int c, int b) { // (o)
+   ...
+}
+```
+
+### 메소드의 길이 제한
+
+하나의 메소드가 20줄을 넘어가지 않도록 합니다. 메소드 이름을 작명할 때 `And` 키워드가 들어간다면, 여러 개의 메소드로 쪼갤 수 있다는 신호입니다.
+
+### 비즈니스 로직
+
+비즈니스 로직은 순수 함수로 만듭니다. DB나 global 변수에 의존하지 않도록 합니다.
+
+### Early Return 지향
+
+Ealry Return을 적극적으로 활용하고 메소드를 최대한 잘게 쪼개서 Indent를 줄입니다. Indent가 많아지면 코드의 가독성이 현저히 떨어집니다.
+
+### 정적 팩토리 메서드
+
+> 참고) https://tecoble.techcourse.co.kr/post/2020-05-26-static-factory-method/
+> 
+
+DTO → 다른 DTO 또는 엔티티, 다른 DTO 또는 엔티티 → DTO 변환시 사용되는 메서드 입니다.
+
+파라미터 수에 따라 메서드명이 결정됩니다.
+
+**파라미터가 한 개인 경우**
+
+파라미터가 1개라면 메서드명으로 `from` 로 합니다.
+
+```java
+public class BookmarkDto {
+    private String userProfileName;
+    private String trainerName;
+    private String trainerId;
+    private Long id;
+
+		public static BookmarkDto from(final Bookmark bookmark) {
+				return new BookmartDto(
+							bookmark.getId(),
+							bookMark.getTrainer().getUserProfile().getName(),
+							bookMark.getTrainer().getId(),
+							bookMark.getUserProfile().getName()
+				);
+		}
+}
+```
+
+**파라미터가 여러 개인 경우**
+
+파라미터가 2개 이상이라면 메서드명을 `of`로 합니다.
+```java
+public class BookmarkDto {
+		private Long id;
+    private String trainerName;
+    private String trainerId;
+
+		public static BookmarkDto of(final Bookmark bookmark, final Trainer trainer) {
+				return new BookmartDto(
+							bookmark.getId(),
+							trainer.getName(),
+							trainer.getId()
+				);
+		}
+}
+```
