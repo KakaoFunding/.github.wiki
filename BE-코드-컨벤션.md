@@ -766,16 +766,16 @@ public class BookmarkDto {
 파라미터가 2개 이상이라면 메서드명을 `of`로 합니다.
 ```java
 public class BookmarkDto {
-		private Long id;
+    private Long id;
     private String trainerName;
     private String trainerId;
 
-		public static BookmarkDto of(final Bookmark bookmark, final Trainer trainer) {
-				return new BookmartDto(
-							bookmark.getId(),
-							trainer.getName(),
-							trainer.getId()
-				);
-		}
+    public static BookmarkDto of(final Bookmark bookmark, final Trainer trainer) {
+        return new BookmartDto(
+		bookmark.getId(),
+		trainer.getName(),
+		trainer.getId()
+	);
+    }
 }
 ```
